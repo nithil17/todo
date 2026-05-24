@@ -1,9 +1,35 @@
-import { useState } from "react";
+import { useState , useEffect} from "react";
 
 function ToDo(){
 
     const [task, setTask] = useState("");
-    const [todo, setToDo] = useState([]);
+        
+   
+    const [todo, setToDo] = useState(()=>{
+        const savedToDos = localStorage.getItem("todos");
+        return savedToDos ? JSON.parse(savedToDos): [];
+    });
+
+    const [filters, setFilter] = useState("all");
+
+    const filterTodos = todo.filter((tod)=>{
+        if(filters === "completed"){
+            return tod.completed;
+        }
+
+         if(filters === "pending"){
+            return !tod.completed;
+        }
+
+        return true;
+    });
+
+    
+
+
+    useEffect(()=>{
+        localStorage.setItem("todos",JSON.stringify(todo));
+    },[todo])
 
     function addTodo(){
 
@@ -71,10 +97,26 @@ function ToDo(){
         <button
         onClick={addTodo}
         >Add Task</button>
+        <br />
+        <br />
+
+        <button
+        onClick={()=>{
+            setFilter("all");
+        }} >All</button>
+        <button
+         onClick={()=>{
+            setFilter("completed");
+        }}>Completed</button>
+        <button
+         onClick={()=>{
+            setFilter("pending");
+        }}>Pending</button>
+        <br />
 
         <ol>
             {
-                todo.map((tod, index)=>{
+                filterTodos.map((tod, index)=>{
                     return(
                         <li key={index}
                         
