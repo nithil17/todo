@@ -45,8 +45,8 @@ function ToDo(){
 
         const editTask = todo.map((tod, index)=>{
             if(index === indexToEdit){
-                return{...todo, 
-                    task:newTask
+                return{...tod, 
+                    text: newTask
 
                 };
             }
