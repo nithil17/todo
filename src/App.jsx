@@ -119,48 +119,67 @@ function App() {
   
 
   return (
-    <div  className={`container ${darkMode ? "dark":"light"}`}>
-      <header className='head'> 
-        <Header/> 
-        <LightMode darkMode={darkMode}
-        setDarkMode={setDarkMode}/>
-      </header>
-   
 
-      <div className='input'>
-      <input
+  <div className={`container ${darkMode ? "dark" : "light"}`}>
+
+    <div className="todo-card">
+
+      <header className="head">
+
+        <Header />
+
+        <LightMode
+          darkMode={darkMode}
+          setDarkMode={setDarkMode}
+        />
+
+      </header>
+
+      <div className="input">
+
+        <input
           type="text"
           value={task}
+          placeholder="Add a new task..."
           onChange={(e)=>{
             setTask(e.target.value);
           }}
-      />
+        />
 
-      <button onClick={addTodo}>
-        Add Task
-      </button>
+        <button onClick={addTodo}>
+          Add Task
+        </button>
+
       </div>
-   
 
-      <div className='filters'>
+      <div className="filters">
 
-          <button onClick={()=>{
-              setFilter("all");
-          }}>
-              All
-          </button>
+        <button
+          className={filter === "all" ? "active" : ""}
+          onClick={()=>{
+            setFilter("all");
+          }}
+        >
+          All
+        </button>
 
-          <button onClick={()=>{
-              setFilter("completed");
-          }}>
-              Completed
-          </button>
+        <button
+          className={filter === "completed" ? "active" : ""}
+          onClick={()=>{
+            setFilter("completed");
+          }}
+        >
+          Completed
+        </button>
 
-          <button onClick={()=>{
-              setFilter("pending");
-          }}>
-              Pending
-          </button>
+        <button
+          className={filter === "pending" ? "active" : ""}
+          onClick={()=>{
+            setFilter("pending");
+          }}
+        >
+          Pending
+        </button>
 
       </div>
 
@@ -169,9 +188,12 @@ function App() {
         deleteToDo={deleteToDo}
         toggleToDo={toggleToDo}
         editToDo={editToDo}
-      /> 
+      />
+
     </div>
-  )
+
+  </div>
+)
 }
 
 export default App;
