@@ -1,16 +1,103 @@
-# React + Vite
+# React Todo App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern Todo List application built using React and Vite.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Add new tasks
+- Delete tasks
+- Edit existing tasks
+- Mark tasks as completed
+- Filter tasks:
+  - All
+  - Completed
+  - Pending
+- Dark / Light mode toggle
+- LocalStorage support (tasks stay after refresh)
+- Responsive UI
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Technologies Used
 
-## Expanding the ESLint configuration
+- React
+- Vite
+- JavaScript
+- CSS
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## Project Structure
+
+```text
+src
+│
+├── components
+│     ├── Header.jsx
+│     ├── LightMode.jsx
+│     ├── ToDoItem.jsx
+│     ├── ToDoList.jsx
+│
+├── App.jsx
+├── App.css
+├── index.css
+├── main.jsx
+```
+
+---
+
+## How To Run The Project
+
+### 1. Clone Repository
+
+```bash
+git clone <your-github-repository-link>
+```
+
+---
+
+### 2. Navigate To Project Folder
+
+```bash
+cd todo
+```
+
+---
+
+### 3. Install Dependencies
+
+```bash
+npm install
+```
+
+---
+
+### 4. Start Development Server
+
+```bash
+npm run dev
+```
+
+---
+
+## Learning Concepts Used
+
+- Functional Components
+- Props
+- useState Hook
+- useEffect Hook
+- Conditional Rendering
+- Array Methods:
+  - map()
+  - filter()
+- Event Handling
+- Component Reusability
+- State Management
+- LocalStorage
+- Dynamic Styling
+
+---
+
+## Author
+
+Nithil
